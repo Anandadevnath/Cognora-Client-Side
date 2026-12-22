@@ -6,7 +6,6 @@ import { useAuth } from './AuthProvider';
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const path = usePathname();
-  // Marks the link of the section you are in.
   const current = (href) => (path.startsWith(href) ? 'page' : undefined);
   return (
     <header className="navbar">

@@ -20,7 +20,6 @@ export default function AuthForm({ mode }) {
   // Only allow paths inside our own site, so a link cannot send users elsewhere.
   const target = next?.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '/dashboard';
 
-  // After login (or if already logged in), go to the page the user wanted.
   useEffect(() => {
     if (user) router.replace(target);
   }, [user, target, router]);

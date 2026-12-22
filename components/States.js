@@ -1,4 +1,3 @@
-// The three states every data screen needs.
 export function Loading() {
   return (
     <div className="state" role="status">

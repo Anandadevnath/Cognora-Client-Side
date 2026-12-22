@@ -6,7 +6,6 @@ import { useAuth } from '@/components/AuthProvider';
 import { ErrorState, Loading } from '@/components/States';
 import { nice } from '@/lib/api';
 
-// Each role has its own menu.
 const MENUS = {
   STUDENT: [['/dashboard', 'Overview'], ['/dashboard/enrollments', 'My enrollments']],
   INSTRUCTOR: [['/dashboard', 'Overview'], ['/dashboard/courses', 'My courses'], ['/dashboard/students', 'Students']],

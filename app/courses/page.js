@@ -10,7 +10,6 @@ export default function CoursesPage() {
   // The server does the searching, filtering, sorting and pagination.
   const { data, error, loading, reload } = useApi(`/courses?${new URLSearchParams(filters)}`);
 
-  // Any filter change goes back to page 1.
   const update = (name) => (event) => setFilters({ ...filters, [name]: event.target.value, page: 1 });
   const goTo = (page) => setFilters({ ...filters, page });
 

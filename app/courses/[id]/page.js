@@ -23,7 +23,6 @@ export default function CoursePage() {
   if (error) return <ErrorState message={error} onRetry={reload} />;
 
   async function enroll() {
-    // Not logged in: go to login, then come back to this course.
     if (!user) return router.push(`/login?next=/courses/${id}`);
     setBusy(true);
     setMessage('');
@@ -101,7 +100,6 @@ export default function CoursePage() {
   );
 }
 
-// Creates a review, or edits and deletes the student's own review.
 function ReviewForm({ courseId, review, onSaved }) {
   const [rating, setRating] = useState(review?.rating || 5);
   const [comment, setComment] = useState(review?.comment || '');
