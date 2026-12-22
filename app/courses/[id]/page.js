@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
-import { categoryColor } from '@/components/CourseCard';
+import { coverProps } from '@/components/CourseCard';
 import StatusTrack from '@/components/StatusTrack';
 import { ErrorState, Loading } from '@/components/States';
 import { api, date, goToPayment, money } from '@/lib/api';
@@ -54,7 +54,7 @@ export default function CoursePage() {
   return (
     <div className="detail">
       <div>
-        <div className="banner" style={{ background: categoryColor(course.category) }}>
+        <div className="banner cover" {...coverProps(course.category)}>
           <h1>{course.title}</h1>
           <p>Taught by {course.instructor.name}</p>
         </div>
@@ -89,7 +89,7 @@ export default function CoursePage() {
         )}
         {(!user || (user.role === 'STUDENT' && !enrolled)) && (
           <button className="btn" onClick={enroll} disabled={busy}>
-            {busy ? 'Opening payment' : 'Enroll and pay'}
+            {busy ? 'Opening payment…' : 'Enroll and pay'}
           </button>
         )}
         {user && user.role !== 'STUDENT' && <p className="muted">Only students can enroll.</p>}

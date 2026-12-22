@@ -53,7 +53,7 @@ export default function AuthForm({ mode }) {
         )}
         <label>
           Email
-          <input name="email" type="email" required autoComplete="email" />
+          <input name="email" type="email" spellCheck={false} required autoComplete="email" />
         </label>
         <label>
           Password
@@ -77,7 +77,7 @@ export default function AuthForm({ mode }) {
         )}
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn" disabled={busy}>
-          {busy ? 'Please wait' : isRegister ? 'Create account' : 'Log in'}
+          {busy ? 'Please wait…' : isRegister ? 'Create account' : 'Log in'}
         </button>
       </form>
 

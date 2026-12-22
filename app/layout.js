@@ -11,14 +11,17 @@ export const metadata = {
   description: 'Find a course, pay online and track your progress.',
 };
 
+export const viewport = { themeColor: '#14213d' };
+
 export default function RootLayout({ children }) {
   return (
     // Browser extensions can add attributes to <html> before React loads; ignore that on this tag only.
     <html lang="en" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
       <body>
+        <a href="#main" className="skip">Skip to content</a>
         <AuthProvider>
           <Navbar />
-          <main className="container">{children}</main>
+          <main id="main" className="container">{children}</main>
         </AuthProvider>
       </body>
     </html>

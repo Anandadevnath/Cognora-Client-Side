@@ -9,7 +9,7 @@ export default function StatusTrack({ status }) {
   return (
     <ol className="track" aria-label={`Status: ${nice(status)}`}>
       {STEPS.map((step, i) => (
-        <li key={step} className={i <= current ? 'done' : ''}>
+        <li key={step} className={i <= current ? 'done' : ''} aria-current={i === current ? 'step' : undefined}>
           {nice(step)}
         </li>
       ))}

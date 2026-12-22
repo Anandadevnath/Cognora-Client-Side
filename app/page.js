@@ -19,14 +19,19 @@ export default function HomePage() {
             <Link href="/register" className="btn btn-ghost">Teach on Cognora</Link>
           </div>
         </div>
-        <div className="card hero-card">
-          <p><strong>How an enrollment moves</strong></p>
-          <StatusTrack status="APPROVED" />
-          <p className="muted">You pay, the instructor approves, then marks the course completed.</p>
+        <div className="ticket">
+          <p className="ticket-title">How an enrollment moves</p>
+          <p>You pay, the instructor approves, then marks the course completed.</p>
+          <div className="ticket-stub">
+            <StatusTrack status="APPROVED" />
+          </div>
         </div>
       </section>
 
-      <h2>Newest courses</h2>
+      <div className="row between">
+        <h2>Newest courses</h2>
+        <Link href="/courses">See all courses</Link>
+      </div>
       {loading && <Loading />}
       {error && <ErrorState message={error} onRetry={reload} />}
       {data?.courses.length === 0 && <Empty title="No courses yet" />}

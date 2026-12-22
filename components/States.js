@@ -2,7 +2,7 @@
 export function Loading() {
   return (
     <div className="state" role="status">
-      <span className="spinner" /> Loading
+      <span className="spinner" aria-hidden="true" /> Loading…
     </div>
   );
 }
